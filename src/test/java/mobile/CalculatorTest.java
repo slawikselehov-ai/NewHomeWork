@@ -68,7 +68,7 @@ public class CalculatorTest {
     @Test
     public void testMultiplication() {
 
-        // 4 * 3 = 12
+        // 4 * 3 =  12
 
         driver.findElement(By.id("com.google.android.calculator:id/digit_4")).click();
         driver.findElement(By.id("com.google.android.calculator:id/op_mul")).click();
