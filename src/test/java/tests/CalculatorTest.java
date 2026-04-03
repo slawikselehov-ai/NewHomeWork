@@ -1,61 +1,91 @@
+package mobile;
 
-package tests;
-
-import driver.DriverFactory;
 import io.appium.java_client.android.AndroidDriver;
+import io.appium.java_client.android.options.UiAutomator2Options;
 import io.qameta.allure.*;
-        import org.junit.jupiter.api.*;
-        import pages.CalculatorPage;
+import org.junit.jupiter.api.*;
+import org.openqa.selenium.By;
+
+import java.net.URL;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@Epic("Mobile Testing")
-@Feature("Google Calculator")
-@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+@Epic("Calculator tests")
+@Feature("Basic operations")
 public class CalculatorTest {
 
-    AndroidDriver driver;
-    CalculatorPage calculator;
+    private AndroidDriver driver;
 
     @BeforeEach
-    public void setUp() {
-        driver = DriverFactory.createDriver();
-        calculator = new CalculatorPage(driver);
+    public void setUp() throws Exception {
+
+        UiAutomator2Options options = new UiAutomator2Options();
+
+        options.setPlatformName("Android");
+        options.setDeviceName("Android Emulator");
+        options.setAutomationName("UiAutomator2");
+
+        options.setAppPackage("com.google.android.calculator");
+        options.setAppActivity("com.android.calculator2.Calculator");
+
+        options.setNoReset(true);
+
+        driver = new AndroidDriver(
+                new URL("http://127.0.0.1:4723/"),
+                options
+        );
     }
 
     @Test
-    @Order(1)
     @Story("Addition")
-    @Severity(SeverityLevel.CRITICAL)
     public void testAddition() {
-        calculator.add(1, 2);
-        assertEquals("3", calculator.getResult());
+
+        driver.findElement(By.id("com.google.android.calculator:id/digit_2")).click();
+        driver.findElement(By.id("com.google.android.calculator:id/op_add")).click();
+        driver.findElement(By.id("com.google.android.calculator:id/digit_3")).click();
+        driver.findElement(By.id("com.google.android.calculator:id/eq")).click();
+
+        String result = driver.findElement(By.id("com.google.android.calculator:id/result_final")).getText();
+        assertEquals("5", result);
     }
 
     @Test
-    @Order(2)
     @Story("Subtraction")
-    @Severity(SeverityLevel.NORMAL)
     public void testSubtraction() {
-        calculator.subtract(4, 2);
-        assertEquals("2", calculator.getResult());
-    }
-    @Test
-    @Order(3)
-    @Story("Multiplication")
-    @Severity(SeverityLevel.CRITICAL)
-    public void testMultiplication() {
-        calculator.multiply(2, 3);
-        assertEquals("6", calculator.getResult());
+
+        driver.findElement(By.id("com.google.android.calculator:id/digit_5")).click();
+        driver.findElement(By.id("com.google.android.calculator:id/op_sub")).click();
+        driver.findElement(By.id("com.google.android.calculator:id/digit_2")).click();
+        driver.findElement(By.id("com.google.android.calculator:id/eq")).click();
+
+        String result = driver.findElement(By.id("com.google.android.calculator:id/result_final")).getText();
+        assertEquals("3", result);
     }
 
     @Test
-    @Order(4)
+    @Story("Multiplication")
+    public void testMultiplication() {
+
+        driver.findElement(By.id("com.google.android.calculator:id/digit_4")).click();
+        driver.findElement(By.id("com.google.android.calculator:id/op_mul")).click();
+        driver.findElement(By.id("com.google.android.calculator:id/digit_3")).click();
+        driver.findElement(By.id("com.google.android.calculator:id/eq")).click();
+
+        String result = driver.findElement(By.id("com.google.android.calculator:id/result_final")).getText();
+        assertEquals("12", result);
+    }
+
+    @Test
     @Story("Division")
-    @Severity(SeverityLevel.CRITICAL)
     public void testDivision() {
-        calculator.divide(4, 2);
-        assertEquals("2", calculator.getResult());
+
+        driver.findElement(By.id("com.google.android.calculator:id/digit_8")).click();
+        driver.findElement(By.id("com.google.android.calculator:id/op_div")).click();
+        driver.findElement(By.id("com.google.android.calculator:id/digit_2")).click();
+        driver.findElement(By.id("com.google.android.calculator:id/eq")).click();
+
+        String result = driver.findElement(By.id("com.google.android.calculator:id/result_final")).getText();
+        assertEquals("4", result);
     }
 
     @AfterEach
